@@ -1,13 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Icon from '../../../components/AppIcon';
 import Image from '../../../components/AppImage';
 import Button from '../../../components/ui/Button';
 
+const learningVideos = {
+  'earthquake-safety': { id: 'TLbOwmSadr4', title: 'Earthquake Safety: Drop, Cover and Hold On' },
+  'flood-preparedness': { id: '5Xho8p76t8M', title: 'Flood Loss Avoidance' },
+  'fire-safety': { id: 'Dx6ItZHWJRw', title: 'How to Escape a Home Fire' },
+  'cyclone-awareness': { id: 'nbWokDUxFxo', title: 'Hurricane Preparedness' },
+  'first-aid-basics': { id: 'IQAnNRQ8W_g', title: 'How to Give Hands-Only CPR' }
+};
+
 const ModuleCard = ({ module, userProgress = {}, onOpen = null }) => {
   const navigate = useNavigate();
   
   const isCompleted = userProgress?.[module.id]?.completed || false;
+  const [videoOpen, setVideoOpen] = useState(false);
+  const video = learningVideos[module.id];
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
@@ -119,7 +129,17 @@ const ModuleCard = ({ module, userProgress = {}, onOpen = null }) => {
             </>
           
         </Button>
+        {video && <Button variant="outline" fullWidth onClick={() => setVideoOpen(true)} className="mt-2">
+          <Icon name="Play" size={16} className="mr-2" /> Watch video
+        </Button>}
       </div>
+      {videoOpen && <div className="learning-video-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setVideoOpen(false); }}>
+        <section className="learning-video-dialog" role="dialog" aria-modal="true" aria-label={video.title}>
+          <div className="learning-video-heading"><div><h2>{video.title}</h2><p>{module.title}</p></div><button onClick={() => setVideoOpen(false)} aria-label="Close video"><Icon name="X" size={20} /></button></div>
+          <div className="learning-video-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+          <p className="learning-video-note">Video provided by YouTube. Follow local emergency guidance during an active incident.</p>
+        </section>
+      </div>}
     </div>
   );
 };

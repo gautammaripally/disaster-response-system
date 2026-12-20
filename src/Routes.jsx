@@ -41,6 +41,7 @@ import OnboardingPage from './pages/onboarding';
 import DisasterGamesPage from './pages/disaster-games';
 import SitemapPage from './pages/sitemap';
 import { ProtectedRoute, PublicOnlyRoute } from './components/auth/ProtectedRoute';
+import SiteAssistant from './components/SiteAssistant';
 
 const Routes = () => {
   return (
@@ -92,6 +93,7 @@ const Routes = () => {
         </Route>
         <Route path="*" element={<NotFound />} />
       </RouterRoutes>
+      <SiteAssistant />
       </ErrorBoundary>
     </BrowserRouter>
   );
